@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adobe Express Plans</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background: var(--spectrum-background-base-default);
+            font-family: var(--spectrum-sans-font-family-stack);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: var(--spectrum-heading-size-xl);
+            font-weight: var(--spectrum-heading-cjk-font-weight);
+            color: var(--spectrum-heading-color);
+            margin: 0 0 20px 0;
+        }
+
+        .pricing-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        /* Custom accordion styling to match screenshot */
+        sp-accordion-item {
+            --spectrum-accordion-item-border-radius: 16px;
+            border-radius: 16px;
+            border: 2px solid var(--spectrum-gray-300);
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        sp-accordion-item[open] {
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, #ff6b9d, #c44ce6, #6b73ff);
+            background-clip: padding-box;
+            position: relative;
+        }
+
+        sp-accordion-item[open]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #ff6b9d, #c44ce6, #6b73ff);
+            border-radius: 16px;
+            padding: 2px;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: subtract;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: subtract;
+            z-index: -1;
+        }
+
+        .plan-header {
+            background: white;
+            padding: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .plan-title {
+            font-size: var(--spectrum-heading-size-m);
+            font-weight: var(--spectrum-heading-cjk-font-weight);
+            color: var(--spectrum-heading-color);
+            margin: 0 0 4px 0;
+        }
+
+        .plan-subtitle {
+            color: var(--spectrum-body-color);
+            font-size: var(--spectrum-body-size-s);
+            margin: 0 0 8px 0;
+        }
+
+        .plan-description {
+            color: var(--spectrum-body-color);
+            font-size: var(--spectrum-body-size-s);
+            margin: 0;
+        }
+
+        .plan-content {
+            background: white;
+            padding: 0 24px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: var(--spectrum-heading-cjk-font-weight);
+            color: var(--spectrum-heading-color);
+            margin: 0 0 8px 0;
+        }
+
+        .price-note {
+            color: var(--spectrum-body-color);
+            font-size: var(--spectrum-body-size-s);
+            margin: 0 0 24px 0;
+        }
+
+        .features {
+            list-style: none;
+            margin: 0 0 24px 0;
+            padding: 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            color: var(--spectrum-body-color);
+            display: flex;
+            align-items: center;
+            font-size: var(--spectrum-body-size-s);
+        }
+
+        .features li::before {
+            content: '✓';
+            color: var(--spectrum-positive-color-900);
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 1em;
+        }
+
+        sp-button {
+            width: 100%;
+        }
+
+        .special-note {
+            text-align: center;
+            margin-top: 24px;
+            padding: 16px;
+            background: var(--spectrum-informative-background-color-default);
+            border-radius: 12px;
+            font-size: var(--spectrum-body-size-s);
+            color: var(--spectrum-body-color);
+        }
+
+        .special-note sp-link {
+            color: var(--spectrum-link-color-default);
+        }
+
+        .compare-button-container {
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .plan-header,
+            .plan-content {
+                padding: 20px;
+            }
+            
+            .plan-content {
+                padding-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <sp-theme theme="spectrum" scale="medium" color="light">
+        <div class="container">
+            <div class="header">
+                <h1>Compare Adobe Express Plans.</h1>
+            </div>
+
+            <sp-accordion class="pricing-accordion" size="l">
+                <!-- Free Plan -->
+                <sp-accordion-item open data-plan="free">
+                    <div class="plan-header">
+                        <div class="plan-title">Free</div>
+                        <div class="plan-subtitle">For individuals</div>
+                        <div class="plan-description">Basic content creation tools, limited generative AI credits and assets.</div>
+                    </div>
+                    <div class="plan-content">
+                        <div class="price">US$ 0</div>
+                        <div class="price-note">Free to use. No credit card required.</div>
+                        <ul class="features">
+                            <li>Basic templates and assets</li>
+                            <li>Limited generative AI credits</li>
+                            <li>Standard export options</li>
+                            <li>Basic collaboration features</li>
+                        </ul>
+                        <sp-button variant="accent">Get Adobe Express Free</sp-button>
+                    </div>
+                </sp-accordion-item>
+
+                <!-- Premium Plan -->
+                <sp-accordion-item data-plan="premium">
+                    <div class="plan-header">
+                        <div class="plan-title">Premium</div>
+                        <div class="plan-subtitle">For individuals</div>
+                    </div>
+                    <div class="plan-content">
+                        <div class="price">US$ 9.99</div>
+                        <div class="price-note">Per month, billed annually</div>
+                        <ul class="features">
+                            <li>Premium templates and assets</li>
+                            <li>Unlimited generative AI credits</li>
+                            <li>Advanced export options</li>
+                            <li>Priority support</li>
+                            <li>Brand kits and custom fonts</li>
+                        </ul>
+                        <sp-button variant="secondary">Choose Premium</sp-button>
+                    </div>
+                </sp-accordion-item>
+
+                <!-- Teams Plan -->
+                <sp-accordion-item data-plan="teams">
+                    <div class="plan-header">
+                        <div class="plan-title">Teams</div>
+                        <div class="plan-subtitle">For teams</div>
+                    </div>
+                    <div class="plan-content">
+                        <div class="price">US$ 19.99</div>
+                        <div class="price-note">Per user per month, billed annually</div>
+                        <ul class="features">
+                            <li>Everything in Premium</li>
+                            <li>Team collaboration tools</li>
+                            <li>Shared brand assets</li>
+                            <li>Admin controls</li>
+                            <li>Advanced analytics</li>
+                        </ul>
+                        <sp-button variant="secondary">Choose Teams</sp-button>
+                    </div>
+                </sp-accordion-item>
+
+                <!-- Enterprise Plan -->
+                <sp-accordion-item data-plan="enterprise">
+                    <div class="plan-header">
+                        <div class="plan-title">Enterprise</div>
+                        <div class="plan-subtitle">For organizations</div>
+                    </div>
+                    <div class="plan-content">
+                        <div class="price">Contact Sales</div>
+                        <div class="price-note">Custom pricing for your organization</div>
+                        <ul class="features">
+                            <li>Everything in Teams</li>
+                            <li>Advanced security features</li>
+                            <li>Custom integrations</li>
+                            <li>Dedicated support</li>
+                            <li>Enterprise-grade compliance</li>
+                        </ul>
+                        <sp-button variant="secondary">Contact Sales</sp-button>
+                    </div>
+                </sp-accordion-item>
+            </sp-accordion>
+
+            <div class="special-note">
+                <sp-link href="#">Nonprofits</sp-link> and <sp-link href="#">K-12 Educators</sp-link> receive free access to premium plans.
+            </div>
+
+            <div class="compare-button-container">
+                <sp-button variant="secondary" treatment="outline">Compare all plans</sp-button>
+            </div>
+        </div>
+    </sp-theme>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>

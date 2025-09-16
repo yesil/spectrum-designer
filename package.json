@@ -1,0 +1,15 @@
+{
+  "name": "spectrum-prototype",
+  "version": "1.0.0",
+  "description": "Quick prototyping app with Adobe Spectrum Web Components",
+  "scripts": {
+    "start": "web-dev-server --node-resolve --watch --open"
+  },
+  "devDependencies": {
+    "@web/dev-server": "^0.4.2"
+  },
+  "dependencies": {
+    "@spectrum-web-components/bundle": "^0.48.0",
+    "@spectrum-web-components/theme": "^0.48.0"
+  }
+}
