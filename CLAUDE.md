@@ -4,7 +4,7 @@
 This is a rapid prototyping web application built with Adobe Spectrum Web Components. It's designed for quick UI/UX experimentation and demonstration purposes without any backend dependencies.
 
 ## Technology Stack
-- **UI Framework**: Adobe Spectrum Web Components (v0.48.0)
+- **UI Framework**: Adobe Spectrum Web Components (v1.7.0)
 - **Development Server**: web-dev-server
 - **Data**: Mock/static data only
 - **Build Tools**: None (using native ES modules)

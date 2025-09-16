@@ -6,10 +6,10 @@
     "start": "web-dev-server --node-resolve --watch --open"
   },
   "devDependencies": {
-    "@web/dev-server": "^0.4.2"
+    "@web/dev-server": "^0.4.6"
   },
   "dependencies": {
-    "@spectrum-web-components/bundle": "^0.48.0",
-    "@spectrum-web-components/theme": "^0.48.0"
+    "@spectrum-web-components/bundle": "^1.7.0",
+    "@spectrum-web-components/theme": "^1.7.0"
   }
 }
